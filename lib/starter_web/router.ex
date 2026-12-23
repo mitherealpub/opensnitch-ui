@@ -35,6 +35,8 @@ defmodule OpensnitchWeb.Router do
   scope "/", OpensnitchWeb do
     pipe_through [:browser, :snitch_auth]
 
+    get "/", PageController, :home
+
     live_session :snitch_protected,
       on_mount: [{OpensnitchWeb.SnitchAuthHook, :check_auth}] do
       live "/snitch", ConnectionsLive, :index
