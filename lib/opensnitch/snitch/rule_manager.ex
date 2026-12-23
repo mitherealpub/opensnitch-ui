@@ -14,13 +14,21 @@ defmodule Opensnitch.Snitch.RuleManager do
     Repo.all(from r in Rule, order_by: [desc: r.inserted_at])
   end
 
+  def create_rule(attrs), do: save_and_push_rule(attrs)
+
   def save_and_push_rule(attrs) do
     changeset = Rule.changeset(%Rule{}, attrs)
 
     with {:ok, rule} <- Repo.insert(changeset, on_conflict: :replace_all, conflict_target: :name) do
       push_notification(:ADD_RULE, [Rule.to_proto(rule)])
+      broadcast_rules_updated()
       {:ok, rule}
     end
+  end
+
+  def answer_prompt({reply_pid, prompt_id}, decision) do
+    send(reply_pid, {:rule_decision, prompt_id, decision})
+    :ok
   end
 
   def toggle_rule(id) do
@@ -29,6 +37,7 @@ defmodule Opensnitch.Snitch.RuleManager do
 
     notif_type = if updated.enabled, do: :ENABLE_RULE, else: :DISABLE_RULE
     push_notification(notif_type, [Rule.to_proto(updated)])
+    broadcast_rules_updated()
     {:ok, updated}
   end
 
@@ -36,6 +45,7 @@ defmodule Opensnitch.Snitch.RuleManager do
     rule = Repo.get!(Rule, id)
     {:ok, _} = Repo.delete(rule)
     push_notification(:DELETE_RULE, [Rule.to_proto(rule)])
+    broadcast_rules_updated()
     :ok
   end
 
@@ -77,5 +87,9 @@ defmodule Opensnitch.Snitch.RuleManager do
     }
 
     GRPC.Server.send_reply(stream, notif)
+  end
+
+  defp broadcast_rules_updated do
+    Phoenix.PubSub.broadcast(Opensnitch.PubSub, "snitch:events", {:rules_updated, list_rules()})
   end
 end

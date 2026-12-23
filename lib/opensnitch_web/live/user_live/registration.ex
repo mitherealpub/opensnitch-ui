@@ -61,21 +61,37 @@ defmodule OpensnitchWeb.UserLive.Registration do
     end
   end
 
-
-   def mount(_params, _session, socket) do
+  @impl true
+  def handle_event("save", %{"user" => user_params}, socket) do
     if Application.get_env(:opensnitch, :enable_registration, true) do
-      changeset = Accounts.change_user_email(%User{}, %{}, validate_unique: false)
+      case Accounts.register_user(user_params) do
+        {:ok, user} ->
+          {:ok, _} =
+            Accounts.deliver_login_instructions(
+              user,
+              &url(~p"/users/log-in/#{&1}")
+            )
 
-      {:ok, assign_form(socket, changeset), temporary_assigns: [form: nil]}
+          {:noreply,
+           socket
+           |> put_flash(
+             :info,
+             "An email was sent to #{user.email}, please access it to confirm your account."
+           )
+           |> push_navigate(to: ~p"/users/log-in")}
+
+        {:error, %Ecto.Changeset{} = changeset} ->
+          {:noreply, assign_form(socket, changeset)}
+      end
     else
-      {:ok,
+      {:noreply,
        socket
        |> put_flash(:error, "Registration is currently disabled.")
        |> push_navigate(to: ~p"/users/log-in")}
     end
   end
 
-
+  @impl true
   def handle_event("validate", %{"user" => user_params}, socket) do
     changeset = Accounts.change_user_email(%User{}, user_params, validate_unique: false)
     {:noreply, assign_form(socket, Map.put(changeset, :action, :validate))}

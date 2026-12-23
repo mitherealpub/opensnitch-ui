@@ -3,22 +3,15 @@ defmodule Opensnitch.Snitch.Server do
 
   alias Opensnitch.Snitch.IpLookup
 
-  @prompt_timeout_ms 15_000
+  @prompt_timeout_ms 30_000
 
-  def subscribe(client_config, _stream) do
-    # Return default daemon configuration on initial handshake
-    client_config
-  end
-
-  def ping(request, _stream) do
+  def ping(req, _stream) do
     events =
-      ((request.stats && request.stats.events) || [])
-      |> Enum.map(fn event ->
-        conn = event.connection
+      Enum.map(req.stats.events || [], fn ev ->
+        conn = ev.connection
 
         %{
-          id: "#{conn.process_id}-#{conn.dst_ip}-#{conn.dst_port}-#{event.time}",
-          time: event.time,
+          time: ev.time,
           process: conn.process_path,
           args: Enum.join(conn.process_args || [], " "),
           pid: conn.process_id,
@@ -26,8 +19,9 @@ defmodule Opensnitch.Snitch.Server do
           dst_host: if(conn.dst_host != "", do: conn.dst_host, else: conn.dst_ip),
           dst_ip: conn.dst_ip,
           dst_port: conn.dst_port,
-          owner: IpLookup.fast_asn(conn.dst_ip),
-          action: (event.rule && event.rule.action) || "unknown"
+          action: ev.rule.action,
+          rule_name: ev.rule.name,
+          owner: IpLookup.fast_asn(conn.dst_ip)
         }
       end)
 
@@ -35,13 +29,14 @@ defmodule Opensnitch.Snitch.Server do
       Phoenix.PubSub.broadcast(Opensnitch.PubSub, "snitch:events", {:new_events, events})
     end
 
-    %Protocol.PingReply{id: request.id}
+    %Protocol.PingReply{id: req.id}
   end
 
   def ask_rule(conn, _stream) do
     prompt_id = System.unique_integer([:positive]) |> Integer.to_string()
 
     prompt = %{
+      ref: {self(), prompt_id},
       prompt_id: prompt_id,
       reply_pid: self(),
       process: conn.process_path,
@@ -65,10 +60,12 @@ defmodule Opensnitch.Snitch.Server do
     end
   end
 
-  def post_alert(_alert, _stream), do: %Protocol.MsgResponse{}
+  def subscribe(client_config, _stream) do
+    client_config
+  end
 
-  def notifications(req_stream, reply_stream) do
-    Opensnitch.Snitch.RuleManager.register_stream(reply_stream)
+  def notifications(req_stream, out_stream) do
+    Opensnitch.Snitch.RuleManager.register_stream(out_stream)
 
     try do
       Enum.each(req_stream, fn _reply -> :ok end)
@@ -77,16 +74,24 @@ defmodule Opensnitch.Snitch.Server do
     end
   end
 
-  defp build_rule(conn, %{action: action, duration: duration, target: target}) do
-    {operand, data} =
-      case target do
-        :host when conn.dst_host != "" -> {"dest.host", conn.dst_host}
-        :ip -> {"dest.ip", conn.dst_ip}
-        _ -> {"process.path", conn.process_path}
+  defp build_rule(conn, %{action: action, duration: duration} = decision) do
+    {operand, data, target_label} =
+      case decision do
+        %{operand: operand, data: data} ->
+          {operand, data, String.replace(operand, ".", "-")}
+
+        %{target: :host} when conn.dst_host != "" ->
+          {"dest.host", conn.dst_host, "host"}
+
+        %{target: :ip} ->
+          {"dest.ip", conn.dst_ip, "ip"}
+
+        _ ->
+          {"process.path", conn.process_path, "process"}
       end
 
     attrs = %{
-      name: "phoenix-#{action}-#{target}-#{:erlang.phash2({operand, data})}",
+      name: "phoenix-#{action}-#{target_label}-#{:erlang.phash2({operand, data})}",
       enabled: true,
       precedence: false,
       action: action,

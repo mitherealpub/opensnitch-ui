@@ -14,6 +14,8 @@ defmodule Opensnitch.Snitch.IpLookup do
     {:ok, %{mtime: get_mtime()}}
   end
 
+  def lookup_owner(ip), do: fast_asn(ip)
+
   def fast_asn(ip) do
     case Geolix.lookup(ip, where: :asn) do
       %{autonomous_system_organization: org, autonomous_system_number: asn} ->
@@ -23,6 +25,8 @@ defmodule Opensnitch.Snitch.IpLookup do
         "Private / Local Network"
     end
   end
+
+  def lookup_rdap(ip), do: deep_rdap(ip)
 
   def deep_rdap(ip) do
     case :ets.lookup(@table, ip) do
@@ -77,6 +81,8 @@ defmodule Opensnitch.Snitch.IpLookup do
     end)
   end
 
+  defp find_vcard_field(_, _), do: nil
+
   @impl true
   def handle_info(:check_mmdb_update, state) do
     current_mtime = get_mtime()
@@ -95,6 +101,4 @@ defmodule Opensnitch.Snitch.IpLookup do
       _ -> nil
     end
   end
-
-  defp find_vcard_field(_, _), do: nil
 end
