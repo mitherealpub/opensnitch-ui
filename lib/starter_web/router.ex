@@ -13,29 +13,24 @@ defmodule OpensnitchWeb.Router do
     plug :fetch_current_scope_for_user
   end
 
+  pipeline :api do
+    plug :accepts, ["json"]
+  end
 
   pipeline :snitch_auth do
     plug :enforce_snitch_auth
   end
 
-  defp enforce_snitch_auth(conn, _opts) do
-    case Application.get_env(:opensnitch, :auth_mode, :basic) do
-      :accounts ->
-        require_authenticated_user(conn, [])
-
-      :basic ->
-        creds = Application.fetch_env!(:opensnitch, :basic_auth)
-        Plug.BasicAuth.basic_auth(conn, creds)
-
-      :none ->
-        conn
-    end
-  end
-
+  # Public landing & status page (auto-redirects to /snitch when signed in)
   scope "/", OpensnitchWeb do
-    pipe_through [:browser, :snitch_auth]
+    pipe_through [:browser]
 
     get "/", PageController, :home
+  end
+
+  # Protected OpenSnitch Firewall UI
+  scope "/", OpensnitchWeb do
+    pipe_through [:browser, :snitch_auth]
 
     live_session :snitch_protected,
       on_mount: [{OpensnitchWeb.SnitchAuthHook, :check_auth}] do
@@ -43,30 +38,20 @@ defmodule OpensnitchWeb.Router do
     end
   end
 
-
-  # Other scopes may use custom stacks.
-  # scope "/api", OpensnitchWeb do
-  #   pipe_through :api
-  # end
-
-  # Enable LiveDashboard and Swoosh mailbox preview in development
-  if Application.compile_env(:opensnitch, :dev_routes) do
-    # If you want to use the LiveDashboard in production, you should put
-    # it behind authentication and allow only admins to access it.
-    # If your application does not have an admins-only section yet,
-    # you can use Plug.BasicAuth to set up some basic authentication
-    # as long as you are also using SSL (which you should anyway).
-    import Phoenix.LiveDashboard.Router
-
-    scope "/dev" do
-      pipe_through :browser
-
-      live_dashboard "/dashboard", metrics: OpensnitchWeb.Telemetry
-      forward "/mailbox", Plug.Swoosh.MailboxPreview
-    end
-  end
-
   ## Authentication routes
+
+  scope "/", OpensnitchWeb do
+    pipe_through [:browser, :redirect_if_user_is_authenticated]
+
+    live_session :redirect_if_user_is_authenticated,
+      on_mount: [{OpensnitchWeb.UserAuth, :redirect_if_authenticated}] do
+      live "/users/register", UserLive.Registration, :new
+      live "/users/log-in", UserLive.Login, :new
+      live "/users/log-in/:token", UserLive.Confirmation, :new
+    end
+
+    post "/users/log-in", UserSessionController, :create
+  end
 
   scope "/", OpensnitchWeb do
     pipe_through [:browser, :require_authenticated_user]
@@ -83,14 +68,31 @@ defmodule OpensnitchWeb.Router do
   scope "/", OpensnitchWeb do
     pipe_through [:browser]
 
+    delete "/users/log-out", UserSessionController, :delete
+
     live_session :current_user,
       on_mount: [{OpensnitchWeb.UserAuth, :mount_current_scope}] do
-      live "/users/register", UserLive.Registration, :new
-      live "/users/log-in", UserLive.Login, :new
-      live "/users/log-in/:token", UserLive.Confirmation, :new
+      live "/users/confirm/:token", UserLive.Confirmation, :edit
+      live "/users/confirm", UserLive.ConfirmationInstructions, :new
     end
+  end
 
-    post "/users/log-in", UserSessionController, :create
-    delete "/users/log-out", UserSessionController, :delete
+  defp enforce_snitch_auth(conn, _opts) do
+    case Application.get_env(:opensnitch, :auth_mode, :basic) do
+      :none ->
+        conn
+
+      :accounts ->
+        OpensnitchWeb.UserAuth.require_authenticated_user(conn, [])
+
+      :basic ->
+        user = Application.get_env(:opensnitch, :basic_user, "admin")
+
+        pass =
+          Application.get_env(:opensnitch, :basic_password) ||
+            raise "SNITCH_PASSWORD must be set when AUTH_MODE=basic"
+
+        Plug.BasicAuth.basic_auth(conn, username: user, password: pass)
+    end
   end
 end

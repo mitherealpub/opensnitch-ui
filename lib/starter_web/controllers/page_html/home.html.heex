@@ -3,31 +3,70 @@
     <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 font-mono text-lg font-bold text-emerald-400">
       OS
     </div>
+    
+<!-- Signed-In Status Indicator -->
+    <div class="flex justify-center">
+      <%= case @auth_status do %>
+        <% :account -> %>
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Signed in as <strong class="font-mono">{@user_email}</strong>
+          </span>
+        <% :basic -> %>
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Authenticated via HTTP Basic Auth
+          </span>
+        <% :open -> %>
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
+            <span class="h-2 w-2 rounded-full bg-amber-400"></span> Local Open Access Enabled
+          </span>
+        <% :logged_out -> %>
+          <span class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-400">
+            <span class="h-2 w-2 rounded-full bg-slate-500"></span> Signed Out
+          </span>
+      <% end %>
+    </div>
 
     <div class="space-y-2">
       <h1 class="text-xl font-bold tracking-tight text-white">
         OpenSnitch Firewall UI
       </h1>
       <p class="text-sm text-slate-400">
-        Authentication is required to access the outbound connection monitor and firewall rules.
+        <%= if @auth_status == :logged_out do %>
+          Authentication is required to access the outbound connection monitor and firewall rules.
+        <% else %>
+          Your session is active. Continue to the live firewall monitor or manage your session below.
+        <% end %>
       </p>
     </div>
-
-    <div class="space-y-3 pt-2">
-      <%= if @uses_accounts? do %>
+    
+<!-- Primary & Secondary Actions -->
+    <div class="space-y-2.5 pt-1">
+      <%= if @auth_status == :logged_out do %>
         <.link
-          navigate={~p"/users/log_in"}
+          navigate={@login_path}
           class="block w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition"
         >
-          Log in
+          Log in to Console &rarr;
         </.link>
       <% else %>
         <.link
           navigate={~p"/snitch"}
           class="block w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition"
         >
-          Continue to Console &rarr;
+          Open Firewall Console &rarr;
         </.link>
+
+        <%= if @auth_status == :account do %>
+          <.link
+            href={~p"/users/log-out"}
+            method="delete"
+            class="block w-full rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2 text-xs font-medium text-slate-300 hover:border-rose-500/50 hover:text-rose-200 transition"
+          >
+            Log out
+          </.link>
+        <% end %>
       <% end %>
     </div>
   </div>

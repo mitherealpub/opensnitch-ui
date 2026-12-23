@@ -70,22 +70,21 @@ if config_env() == :prod do
 
   config :opensnitch, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
-auth_mode =
-  case System.get_env("AUTH_MODE") do
-    "accounts" -> :accounts
-    "basic" -> :basic
-    "none" -> :none
-    _ -> :basic
+  auth_mode =
+    case System.get_env("AUTH_MODE") do
+      "accounts" -> :accounts
+      "basic" -> :basic
+      "none" -> :none
+      _ -> :basic
+    end
+
+  config :opensnitch, :auth_mode, auth_mode
+
+  if auth_mode == :basic do
+    config :opensnitch, :basic_auth,
+      username: System.get_env("SNITCH_USER") || "admin",
+      password: System.fetch_env!("SNITCH_PASSWORD")
   end
-
-config :opensnitch, :auth_mode, auth_mode
-
-if auth_mode == :basic do
-  config :opensnitch, :basic_auth,
-    username: System.get_env("SNITCH_USER") || "admin",
-    password: System.fetch_env!("SNITCH_PASSWORD")
-end
-
 
   config :opensnitch, OpensnitchWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],

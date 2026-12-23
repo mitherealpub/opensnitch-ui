@@ -78,11 +78,11 @@ end
 defmodule Protocol.UI.Service do
   use GRPC.Service, name: "protocol.UI", protoc_gen_elixir_version: "0.13.0"
 
-  rpc :Ping, Protocol.PingRequest, Protocol.PingReply
-  rpc :AskRule, Protocol.Connection, Protocol.Rule
-  rpc :Subscribe, Protocol.ClientConfig, Protocol.ClientConfig
-  rpc :Notifications, stream(Protocol.NotificationReply), stream(Protocol.Notification)
-  rpc :PostAlert, Protocol.Alert, Protocol.MsgResponse
+  rpc(:Ping, Protocol.PingRequest, Protocol.PingReply)
+  rpc(:AskRule, Protocol.Connection, Protocol.Rule)
+  rpc(:Subscribe, Protocol.ClientConfig, Protocol.ClientConfig)
+  rpc(:Notifications, stream(Protocol.NotificationReply), stream(Protocol.Notification))
+  rpc(:PostAlert, Protocol.Alert, Protocol.MsgResponse)
 end
 
 defmodule Protocol.UI.Stub do

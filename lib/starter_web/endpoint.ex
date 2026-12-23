@@ -3,7 +3,7 @@ defmodule OpensnitchWeb.Endpoint do
   use GRPC.Endpoint
 
   intercept GRPC.Server.Interceptors.Logger
-  run Opensnitch.Snitch.Server
+  run(Opensnitch.Snitch.Server)
 
   # The session will be stored in the cookie and signed,
   # this means its contents can be read but not tampered with.

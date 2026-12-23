@@ -12,7 +12,7 @@ defmodule Opensnitch.Snitch.Server do
 
   def ping(request, _stream) do
     events =
-      (request.stats && request.stats.events || [])
+      ((request.stats && request.stats.events) || [])
       |> Enum.map(fn event ->
         conn = event.connection
 
@@ -67,47 +67,49 @@ defmodule Opensnitch.Snitch.Server do
 
   def post_alert(_alert, _stream), do: %Protocol.MsgResponse{}
 
-def notifications(req_stream, reply_stream) do
-  Opensnitch.Snitch.RuleManager.register_stream(reply_stream)
+  def notifications(req_stream, reply_stream) do
+    Opensnitch.Snitch.RuleManager.register_stream(reply_stream)
 
-  try do
-    Enum.each(req_stream, fn _reply -> :ok end)
-  after
-    Opensnitch.Snitch.RuleManager.unregister_stream()
-  end
-end
-
-defp build_rule(conn, %{action: action, duration: duration, target: target}) do
-  {operand, data} =
-    case target do
-      :host when conn.dst_host != "" -> {"dest.host", conn.dst_host}
-      :ip -> {"dest.ip", conn.dst_ip}
-      _ -> {"process.path", conn.process_path}
+    try do
+      Enum.each(req_stream, fn _reply -> :ok end)
+    after
+      Opensnitch.Snitch.RuleManager.unregister_stream()
     end
+  end
 
-  attrs = %{
-    name: "phoenix-#{action}-#{target}-#{:erlang.phash2({operand, data})}",
-    enabled: true,
-    precedence: false,
-    action: action,
-    duration: duration,
-    operator_type: "simple",
-    operand: operand,
-    data: data,
-    sensitive: false
-  }
+  defp build_rule(conn, %{action: action, duration: duration, target: target}) do
+    {operand, data} =
+      case target do
+        :host when conn.dst_host != "" -> {"dest.host", conn.dst_host}
+        :ip -> {"dest.ip", conn.dst_ip}
+        _ -> {"process.path", conn.process_path}
+      end
 
-  if duration == "always" do
-    {:ok, saved_rule} = Opensnitch.Snitch.RuleManager.save_and_push_rule(attrs)
-    Opensnitch.Snitch.Rule.to_proto(saved_rule)
-  else
-    struct(Protocol.Rule, Map.put(attrs, :operator, %Protocol.Operator{
-      type: "simple",
+    attrs = %{
+      name: "phoenix-#{action}-#{target}-#{:erlang.phash2({operand, data})}",
+      enabled: true,
+      precedence: false,
+      action: action,
+      duration: duration,
+      operator_type: "simple",
       operand: operand,
       data: data,
       sensitive: false
-    }))
-  end
-end
+    }
 
+    if duration == "always" do
+      {:ok, saved_rule} = Opensnitch.Snitch.RuleManager.save_and_push_rule(attrs)
+      Opensnitch.Snitch.Rule.to_proto(saved_rule)
+    else
+      struct(
+        Protocol.Rule,
+        Map.put(attrs, :operator, %Protocol.Operator{
+          type: "simple",
+          operand: operand,
+          data: data,
+          sensitive: false
+        })
+      )
+    end
+  end
 end

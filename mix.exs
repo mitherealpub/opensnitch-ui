@@ -95,7 +95,7 @@ defmodule Opensnitch.MixProject do
         "esbuild opensnitch --minify",
         "phx.digest"
       ],
-     # OpenSnitch Protobuf & gRPC helpers
+      # OpenSnitch Protobuf & gRPC helpers
       "proto.stubs": ["run scripts/gen_snitch_stubs.exs"],
       "proto.build": ["run scripts/build_real_protos.exs"],
       "geolite2.update": ["run scripts/update_geolite2.exs"],

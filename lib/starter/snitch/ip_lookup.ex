@@ -77,24 +77,24 @@ defmodule Opensnitch.Snitch.IpLookup do
     end)
   end
 
-   @impl true
-def handle_info(:check_mmdb_update, state) do
-  current_mtime = get_mtime()
+  @impl true
+  def handle_info(:check_mmdb_update, state) do
+    current_mtime = get_mtime()
 
-  if current_mtime && current_mtime != state.mtime do
-    Geolix.reload_databases()
+    if current_mtime && current_mtime != state.mtime do
+      Geolix.reload_databases()
+    end
+
+    Process.send_after(self(), :check_mmdb_update, @check_interval)
+    {:noreply, %{state | mtime: current_mtime}}
   end
 
-  Process.send_after(self(), :check_mmdb_update, @check_interval)
-  {:noreply, %{state | mtime: current_mtime}}
-end
-
-defp get_mtime do
-  case File.stat(@mmdb_path) do
-    {:ok, %{mtime: mtime}} -> mtime
-    _ -> nil
+  defp get_mtime do
+    case File.stat(@mmdb_path) do
+      {:ok, %{mtime: mtime}} -> mtime
+      _ -> nil
+    end
   end
-end
 
   defp find_vcard_field(_, _), do: nil
 end
