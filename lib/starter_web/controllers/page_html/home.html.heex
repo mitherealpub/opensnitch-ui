@@ -1,148 +1,34 @@
-<div class="min-h-screen bg-slate-950 text-slate-100">
-  <!-- Top Nav -->
-  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold">
-          OS
-        </div>
-        <div>
-          <span class="font-semibold tracking-tight text-white">OpenSnitch UI</span>
-          <span class="ml-2 rounded-full bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-400">
-            Elixir / gRPC
-          </span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <%= if @auth_mode == "accounts" do %>
-          <.link
-            navigate={~p"/users/log_in"}
-            class="rounded-lg border border-slate-700 px-3.5 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
-          >
-            Log in
-          </.link>
-        <% end %>
-        <.link
-          navigate={~p"/snitch"}
-          class="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition"
-        >
-          Open Monitor &rarr;
-        </.link>
-      </div>
+<div class="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-4 text-slate-100">
+  <div class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl space-y-6 text-center">
+    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 font-mono text-lg font-bold text-emerald-400">
+      OS
     </div>
-  </header>
 
-  <!-- Hero Section -->
-  <main class="mx-auto max-w-6xl px-6 py-16 space-y-20">
-    <section class="max-w-3xl space-y-6">
-      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-        Direct gRPC Replacement for opensnitchd
-      </div>
-
-      <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-        Hostable Application Firewall UI in Elixir &amp; Phoenix
+    <div class="space-y-2">
+      <h1 class="text-xl font-bold tracking-tight text-white">
+        OpenSnitch Firewall UI
       </h1>
-
-      <p class="text-lg leading-relaxed text-slate-300">
-        Connect directly to <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm text-emerald-300">opensnitchd</code>
-        over gRPC (<code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm text-slate-200">127.0.0.1:50051</code>)
-        for real-time outbound connection inspection, interactive approval prompts, instant local ASN lookups, and persistent rule syncing.
+      <p class="text-sm text-slate-400">
+        Authentication is required to access the outbound connection monitor and firewall rules.
       </p>
+    </div>
 
-      <div class="flex flex-wrap items-center gap-4 pt-2">
+    <div class="space-y-3 pt-2">
+      <%= if @uses_accounts? do %>
+        <.link
+          navigate={~p"/users/log_in"}
+          class="block w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition"
+        >
+          Log in
+        </.link>
+      <% else %>
         <.link
           navigate={~p"/snitch"}
-          class="rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition"
+          class="block w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition"
         >
-          Launch Firewall Console
+          Continue to Console &rarr;
         </.link>
-        <a
-          href="https://github.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-lg border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-800 transition"
-        >
-          View Repository
-        </a>
-      </div>
-
-      <!-- Runtime Status Pills -->
-      <div class="flex flex-wrap gap-3 pt-4 font-mono text-xs text-slate-400">
-        <span class="rounded-md border border-slate-800 bg-slate-900 px-3 py-1.5">
-          AUTH_MODE: <strong class="text-slate-200"><%= @auth_mode %></strong>
-        </span>
-        <span class="rounded-md border border-slate-800 bg-slate-900 px-3 py-1.5">
-          DB_ADAPTER: <strong class="text-slate-200"><%= @db_adapter %></strong>
-        </span>
-        <span class="rounded-md border border-slate-800 bg-slate-900 px-3 py-1.5">
-          gRPC: <strong class="text-slate-200">protocol.UI</strong>
-        </span>
-      </div>
-    </section>
-
-    <!-- Core Features Grid -->
-    <section class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-2">
-        <h2 class="text-base font-semibold text-white">Real-Time Connection Stream</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Inspect outbound packets live with executable path, PID, CLI arguments, destination host/IP, port, and protocol.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-2">
-        <h2 class="text-base font-semibold text-white">Interactive AskRule Prompts</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Pauses unknown outbound connections until you click Allow or Deny (Once or Always) directly from your browser.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-2">
-        <h2 class="text-base font-semibold text-white">Local ASN &amp; RDAP WHOIS</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Microsecond MaxMind GeoLite2-ASN lookups via Geolix with zero-downtime hot-reloads, plus <code class="text-slate-300">:ets</code>-cached RDAP WHOIS records.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-2">
-        <h2 class="text-base font-semibold text-white">Timeline &amp; Process Views</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Filter traffic by process, domain, IP, port, or ASN, and toggle between a flat timeline and process-grouped views.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-2">
-        <h2 class="text-base font-semibold text-white">Dual Persistence &amp; Sync</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Persist rules in SQLite or PostgreSQL and push updates immediately over the bidirectional gRPC <code class="text-slate-300">Notifications</code> stream.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-2">
-        <h2 class="text-base font-semibold text-white">Configurable Authentication</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Switch at runtime between HTTP Basic Auth, full Phoenix Accounts login, or open local access via <code class="text-slate-300">AUTH_MODE</code>.
-        </p>
-      </div>
-    </section>
-
-    <!-- Quick Daemon Config Reference -->
-    <section class="rounded-xl border border-slate-800 bg-slate-900/80 p-6 space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">
-          Daemon Endpoint (<code class="text-slate-200">/etc/opensnitchd/default-config.json</code>)
-        </h2>
-      </div>
-      <pre class="overflow-x-auto rounded-lg bg-slate-950 p-4 font-mono text-xs text-emerald-300"><code>{
-  "Server": {
-    "Address": "127.0.0.1:50051",
-    "Authentication": { "Type": "simple" }
-  },
-  "DefaultAction": "deny",
-  "DefaultDuration": "once",
-  "InterceptUnknown": true
-}</code></pre>
-    </section>
-  </main>
+      <% end %>
+    </div>
+  </div>
 </div>
