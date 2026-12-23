@@ -1,6 +1,8 @@
 defmodule StarterWeb.Router do
   use StarterWeb, :router
 
+  import StarterWeb.UserAuth
+
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
@@ -8,17 +10,37 @@ defmodule StarterWeb.Router do
     plug :put_root_layout, html: {StarterWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+    plug :fetch_current_scope_for_user
   end
 
-  pipeline :api do
-    plug :accepts, ["json"]
+
+  pipeline :snitch_auth do
+    plug :enforce_snitch_auth
+  end
+
+  defp enforce_snitch_auth(conn, _opts) do
+    case Application.get_env(:starter, :auth_mode, :basic) do
+      :accounts ->
+        require_authenticated_user(conn, [])
+
+      :basic ->
+        creds = Application.fetch_env!(:starter, :basic_auth)
+        Plug.BasicAuth.basic_auth(conn, creds)
+
+      :none ->
+        conn
+    end
   end
 
   scope "/", StarterWeb do
-    pipe_through :browser
+    pipe_through [:browser, :snitch_auth]
 
-    get "/", PageController, :home
+    live_session :snitch_protected,
+      on_mount: [{StarterWeb.SnitchAuthHook, :check_auth}] do
+      live "/snitch", ConnectionsLive, :index
+    end
   end
+
 
   # Other scopes may use custom stacks.
   # scope "/api", StarterWeb do
@@ -40,5 +62,33 @@ defmodule StarterWeb.Router do
       live_dashboard "/dashboard", metrics: StarterWeb.Telemetry
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
+  end
+
+  ## Authentication routes
+
+  scope "/", StarterWeb do
+    pipe_through [:browser, :require_authenticated_user]
+
+    live_session :require_authenticated_user,
+      on_mount: [{StarterWeb.UserAuth, :require_authenticated}] do
+      live "/users/settings", UserLive.Settings, :edit
+      live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
+    end
+
+    post "/users/update-password", UserSessionController, :update_password
+  end
+
+  scope "/", StarterWeb do
+    pipe_through [:browser]
+
+    live_session :current_user,
+      on_mount: [{StarterWeb.UserAuth, :mount_current_scope}] do
+      live "/users/register", UserLive.Registration, :new
+      live "/users/log-in", UserLive.Login, :new
+      live "/users/log-in/:token", UserLive.Confirmation, :new
+    end
+
+    post "/users/log-in", UserSessionController, :create
+    delete "/users/log-out", UserSessionController, :delete
   end
 end

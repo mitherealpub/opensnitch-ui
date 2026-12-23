@@ -12,9 +12,9 @@ defmodule Starter.Application do
       Starter.Repo,
       {DNSCluster, query: Application.get_env(:starter, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Starter.PubSub},
-      # Start a worker by calling: Starter.Worker.start_link(arg)
-      # {Starter.Worker, arg},
-      # Start to serve requests, typically the last entry
+      Starter.Snitch.IpLookup,
+      Starter.Snitch.RuleManager,
+      {GRPC.Server.Supervisor, endpoint: Starter.Snitch.Endpoint, port: 50051, start_server: true},
       StarterWeb.Endpoint
     ]
 

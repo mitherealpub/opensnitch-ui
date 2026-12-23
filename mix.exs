@@ -40,6 +40,7 @@ defmodule Starter.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:bcrypt_elixir, "~> 3.0"},
       {:phoenix, "~> 1.8.3"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.13"},
@@ -65,7 +66,12 @@ defmodule Starter.MixProject do
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"}
+      {:bandit, "~> 1.5"},
+      {:grpc, "~> 0.9"},
+      {:protobuf, "~> 0.13"},
+      {:geolix, "~> 2.0"},
+      {:geolix_adapter_mmdb2, "~> 0.6"},
+      {:ecto_sqlite3, "~> 0.17"},
     ]
   end
 
@@ -88,6 +94,10 @@ defmodule Starter.MixProject do
         "esbuild starter --minify",
         "phx.digest"
       ],
+     # OpenSnitch Protobuf & gRPC helpers
+      "proto.stubs": ["run scripts/gen_snitch_stubs.exs"],
+      "proto.build": ["run scripts/build_real_protos.exs"],
+      "geolite2.update": ["run scripts/update_geolite2.exs"],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
     ]
   end

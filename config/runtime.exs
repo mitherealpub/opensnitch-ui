@@ -16,6 +16,19 @@ import Config
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
+
+case Application.get_env(:starter, :db_adapter) do
+  Ecto.Adapters.Postgres ->
+    config :starter, Starter.Repo,
+      url: System.get_env("DATABASE_URL") || "ecto://postgres:postgres@localhost/snitch_dev",
+      pool_size: 10
+
+  Ecto.Adapters.SQLite3 ->
+    config :starter, Starter.Repo,
+      database: System.get_env("SQLITE_PATH") || "priv/snitch.db",
+      pool_size: 5
+end
+
 if System.get_env("PHX_SERVER") do
   config :starter, StarterWeb.Endpoint, server: true
 end
@@ -56,6 +69,23 @@ if config_env() == :prod do
   host = System.get_env("PHX_HOST") || "example.com"
 
   config :starter, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
+
+auth_mode =
+  case System.get_env("AUTH_MODE") do
+    "accounts" -> :accounts
+    "basic" -> :basic
+    "none" -> :none
+    _ -> :basic
+  end
+
+config :starter, :auth_mode, auth_mode
+
+if auth_mode == :basic do
+  config :starter, :basic_auth,
+    username: System.get_env("SNITCH_USER") || "admin",
+    password: System.fetch_env!("SNITCH_PASSWORD")
+end
+
 
   config :starter, StarterWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],

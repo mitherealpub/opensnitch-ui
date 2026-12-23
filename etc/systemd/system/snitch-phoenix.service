@@ -1,0 +1,23 @@
+[Unit]
+Description=OpenSnitch Elixir Phoenix LiveView Firewall UI
+After=network.target
+Before=opensnitchd.service
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+Group=YOUR_LINUX_USER
+WorkingDirectory=/opt/starter
+
+Environment="MIX_ENV=prod"
+Environment="PHX_SERVER=true"
+Environment="PORT=4000"
+EnvironmentFile=/etc/snitch-phoenix.env
+
+ExecStartPre=/usr/bin/mix ecto.migrate
+ExecStart=/usr/bin/mix phx.server
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

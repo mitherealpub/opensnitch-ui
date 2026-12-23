@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly GeoLite2-ASN Database Update
+
+[Timer]
+OnCalendar=Wed *-*-* 04:00:00
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -7,6 +7,19 @@
 # General application configuration
 import Config
 
+config :starter, :scopes,
+  user: [
+    default: true,
+    module: Starter.Accounts.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :id,
+    schema_table: :users,
+    test_data_fixture: Starter.AccountsFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 config :starter,
   ecto_repos: [Starter.Repo],
   generators: [timestamp_type: :utc_datetime]
@@ -59,6 +72,24 @@ config :logger, :default_formatter,
 
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
+
+config :geolix,
+  databases: [
+    %{
+      id: :asn,
+      adapter: Geolix.Adapter.MMDB2,
+      source: "/path/to/GeoLite2-ASN.mmdb"
+    }
+  ]
+
+adapter =
+  case System.get_env("DB_ADAPTER") do
+    "postgres" -> Ecto.Adapters.Postgres
+    _ -> Ecto.Adapters.SQLite3
+  end
+
+config :starter, :db_adapter, adapter
+config :starter, ecto_repos: [Starter.Repo]
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

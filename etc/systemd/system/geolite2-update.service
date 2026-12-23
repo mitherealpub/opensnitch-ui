@@ -1,0 +1,11 @@
+[Unit]
+Description=Update MaxMind GeoLite2-ASN Database
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=YOUR_LINUX_USER
+Group=YOUR_LINUX_USER
+WorkingDirectory=/opt/starter
+EnvironmentFile=/etc/snitch-phoenix.env
+ExecStart=/usr/bin/mix geolite2.update

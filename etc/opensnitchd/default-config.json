@@ -1,0 +1,11 @@
+{
+  "Server": {
+    "Address": "127.0.0.1:50051",
+    "Authentication": {
+      "Type": "simple"
+    }
+  },
+  "DefaultAction": "deny",
+  "DefaultDuration": "once",
+  "InterceptUnknown": true
+}
