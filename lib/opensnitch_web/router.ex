@@ -81,7 +81,6 @@ defmodule OpensnitchWeb.Router do
     live_session :current_user,
       on_mount: [{OpensnitchWeb.UserAuth, :mount_current_scope}] do
       live "/users/confirm/:token", UserLive.Confirmation, :edit
-      live "/users/confirm", UserLive.ConfirmationInstructions, :new
     end
   end
 
