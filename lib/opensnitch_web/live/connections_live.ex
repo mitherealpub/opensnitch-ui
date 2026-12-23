@@ -196,6 +196,7 @@ defmodule OpensnitchWeb.ConnectionsLive do
     assigns = assign(assigns, :visible_events, visible_events)
 
     ~H"""
+    <Layouts.app flash={@flash} current_scope={assigns[:current_scope]}>
     <div class="min-h-screen bg-gray-50 text-gray-900 font-sans">
       <!-- Account Header Bar (shown when AUTH_MODE=accounts) -->
       <div
@@ -619,6 +620,7 @@ defmodule OpensnitchWeb.ConnectionsLive do
         </div>
       </div>
     </div>
+    </Layouts.app>
     """
   end
 end
