@@ -11,17 +11,21 @@ defmodule OpensnitchWeb.UserLive.Login do
         <div class="text-center">
           <.header>
             <p>Log in</p>
-            <:subtitle>
-              <%= if @current_scope do %>
-                You need to reauthenticate to perform sensitive actions on your account.
-              <% else %>
-                Don't have an account? <.link
-                  navigate={~p"/users/register"}
-                  class="font-semibold text-brand hover:underline"
-                  phx-no-format
-                >Sign up</.link> for an account now.
+              <:subtitle>
+              <%= cond do %>
+                <% @current_scope -> %>
+                  You need to reauthenticate to perform sensitive actions on your account.
+                <% registration_enabled?() -> %>
+                  Don't have an account? <.link
+                    navigate={~p"/users/register"}
+                    class="font-semibold text-brand hover:underline"
+                    phx-no-format
+                  >Sign up</.link> for an account now.
+                <% true -> %>
+                  Sign in with your account credentials.
               <% end %>
             </:subtitle>
+
           </.header>
         </div>
 
@@ -131,4 +135,9 @@ defmodule OpensnitchWeb.UserLive.Login do
   defp local_mail_adapter? do
     Application.get_env(:opensnitch, Opensnitch.Mailer)[:adapter] == Swoosh.Adapters.Local
   end
+
+    defp registration_enabled? do
+    Application.get_env(:opensnitch, :enable_registration, true)
+  end
+
 end

@@ -41,11 +41,19 @@ defmodule OpensnitchWeb.Router do
   ## Authentication routes
 
   scope "/", OpensnitchWeb do
+    pipe_through [:browser, :redirect_if_user_is_authenticated, :require_registration_enabled]
+
+    live_session :registration,
+      on_mount: [{OpensnitchWeb.UserAuth, :redirect_if_authenticated}] do
+      live "/users/register", UserLive.Registration, :new
+    end
+  end
+
+  scope "/", OpensnitchWeb do
     pipe_through [:browser, :redirect_if_user_is_authenticated]
 
     live_session :redirect_if_user_is_authenticated,
       on_mount: [{OpensnitchWeb.UserAuth, :redirect_if_authenticated}] do
-      live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
       live "/users/log-in/:token", UserLive.Confirmation, :new
     end
@@ -77,7 +85,7 @@ defmodule OpensnitchWeb.Router do
     end
   end
 
-   defp enforce_snitch_auth(conn, _opts) do
+  defp enforce_snitch_auth(conn, _opts) do
     case Application.get_env(:opensnitch, :auth_mode, :basic) do
       :none ->
         conn
@@ -92,12 +100,22 @@ defmodule OpensnitchWeb.Router do
         if is_binary(pass) and pass != "" do
           Plug.BasicAuth.basic_auth(conn, username: user, password: pass)
         else
-           conn
+          conn
           |> put_flash(:error, "SNITCH_PASSWORD must be set when AUTH_MODE=basic")
-          |> redirect(to: "/")
+          |> redirect(to: ~p"/")
           |> halt()
         end
     end
   end
 
+  defp require_registration_enabled(conn, _opts) do
+    if Application.get_env(:opensnitch, :enable_registration, true) do
+      conn
+    else
+      conn
+      |> put_flash(:error, "Registration is currently disabled.")
+      |> redirect(to: ~p"/users/log-in")
+      |> halt()
+    end
+  end
 end

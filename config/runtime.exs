@@ -86,6 +86,14 @@ if config_env() == :prod do
       password: System.fetch_env!("SNITCH_PASSWORD")
   end
 
+enable_registration =
+  System.get_env("ENABLE_REGISTRATION", "true")
+  |> String.downcase()
+  |> Kernel.in(["1", "true", "yes"])
+
+config :opensnitch, :enable_registration, enable_registration
+
+
   config :opensnitch, OpensnitchWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     http: [

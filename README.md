@@ -134,6 +134,12 @@ Control how `/snitch` is protected using the `AUTH_MODE` environment variable:
 
 ---
 
+## Registration
+
+Setting `ENABLE_REGISTRATION=true` enables user registration
+
+---
+
 ## Configuring `opensnitchd`
 
 Configure the OpenSnitch daemon to connect to your Phoenix gRPC server on `127.0.0.1:50051`. Edit `/etc/opensnitchd/default-config.json`:
