@@ -1,4 +1,4 @@
-defmodule Starter.Snitch.IpLookup do
+defmodule Opensnitch.Snitch.IpLookup do
   use GenServer
 
   @table :snitch_rdap_cache

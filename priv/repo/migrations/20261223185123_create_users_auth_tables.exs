@@ -1,4 +1,4 @@
-defmodule Starter.Repo.Migrations.CreateUsersAuthTables do
+defmodule Opensnitch.Repo.Migrations.CreateUsersAuthTables do
   use Ecto.Migration
 
   def change do

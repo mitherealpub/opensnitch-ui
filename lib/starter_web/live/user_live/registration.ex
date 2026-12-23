@@ -1,8 +1,8 @@
-defmodule StarterWeb.UserLive.Registration do
-  use StarterWeb, :live_view
+defmodule OpensnitchWeb.UserLive.Registration do
+  use OpensnitchWeb, :live_view
 
-  alias Starter.Accounts
-  alias Starter.Accounts.User
+  alias Opensnitch.Accounts
+  alias Opensnitch.Accounts.User
 
   @impl true
   def render(assigns) do
@@ -45,7 +45,7 @@ defmodule StarterWeb.UserLive.Registration do
   @impl true
   def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket)
       when not is_nil(user) do
-    {:ok, redirect(socket, to: StarterWeb.UserAuth.signed_in_path(socket))}
+    {:ok, redirect(socket, to: OpensnitchWeb.UserAuth.signed_in_path(socket))}
   end
 
   def mount(_params, _session, socket) do

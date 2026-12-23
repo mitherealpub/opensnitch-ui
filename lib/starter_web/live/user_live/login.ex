@@ -1,7 +1,7 @@
-defmodule StarterWeb.UserLive.Login do
-  use StarterWeb, :live_view
+defmodule OpensnitchWeb.UserLive.Login do
+  use OpensnitchWeb, :live_view
 
-  alias Starter.Accounts
+  alias Opensnitch.Accounts
 
   @impl true
   def render(assigns) do
@@ -129,6 +129,6 @@ defmodule StarterWeb.UserLive.Login do
   end
 
   defp local_mail_adapter? do
-    Application.get_env(:starter, Starter.Mailer)[:adapter] == Swoosh.Adapters.Local
+    Application.get_env(:opensnitch, Opensnitch.Mailer)[:adapter] == Swoosh.Adapters.Local
   end
 end

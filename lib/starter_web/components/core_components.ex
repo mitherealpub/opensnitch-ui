@@ -1,4 +1,4 @@
-defmodule StarterWeb.CoreComponents do
+defmodule OpensnitchWeb.CoreComponents do
   @moduledoc """
   Provides core UI components.
 
@@ -27,7 +27,7 @@ defmodule StarterWeb.CoreComponents do
 
   """
   use Phoenix.Component
-  use Gettext, backend: StarterWeb.Gettext
+  use Gettext, backend: OpensnitchWeb.Gettext
 
   alias Phoenix.LiveView.JS
 
@@ -483,9 +483,9 @@ defmodule StarterWeb.CoreComponents do
     # with our gettext backend as first argument. Translations are
     # available in the errors.po file (as we use the "errors" domain).
     if count = opts[:count] do
-      Gettext.dngettext(StarterWeb.Gettext, "errors", msg, msg, count, opts)
+      Gettext.dngettext(OpensnitchWeb.Gettext, "errors", msg, msg, count, opts)
     else
-      Gettext.dgettext(StarterWeb.Gettext, "errors", msg, opts)
+      Gettext.dgettext(OpensnitchWeb.Gettext, "errors", msg, opts)
     end
   end
 

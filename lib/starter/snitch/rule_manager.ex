@@ -1,9 +1,9 @@
-defmodule Starter.Snitch.RuleManager do
+defmodule Opensnitch.Snitch.RuleManager do
   use GenServer
   import Ecto.Query
 
-  alias Starter.Repo
-  alias Starter.Snitch.Rule
+  alias Opensnitch.Repo
+  alias Opensnitch.Snitch.Rule
 
   def start_link(_opts), do: GenServer.start_link(__MODULE__, %{stream: nil}, name: __MODULE__)
 

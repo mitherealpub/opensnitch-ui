@@ -1,12 +1,12 @@
-defmodule StarterWeb do
+defmodule OpensnitchWeb do
   @moduledoc """
   The entrypoint for defining your web interface, such
   as controllers, components, channels, and so on.
 
   This can be used in your application as:
 
-      use StarterWeb, :controller
-      use StarterWeb, :html
+      use OpensnitchWeb, :controller
+      use OpensnitchWeb, :html
 
   The definitions below will be executed for every controller,
   component, etc, so keep them short and clean, focused
@@ -40,7 +40,7 @@ defmodule StarterWeb do
     quote do
       use Phoenix.Controller, formats: [:html, :json]
 
-      use Gettext, backend: StarterWeb.Gettext
+      use Gettext, backend: OpensnitchWeb.Gettext
 
       import Plug.Conn
 
@@ -80,16 +80,16 @@ defmodule StarterWeb do
   defp html_helpers do
     quote do
       # Translation
-      use Gettext, backend: StarterWeb.Gettext
+      use Gettext, backend: OpensnitchWeb.Gettext
 
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
-      import StarterWeb.CoreComponents
+      import OpensnitchWeb.CoreComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
-      alias StarterWeb.Layouts
+      alias OpensnitchWeb.Layouts
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())
@@ -99,9 +99,9 @@ defmodule StarterWeb do
   def verified_routes do
     quote do
       use Phoenix.VerifiedRoutes,
-        endpoint: StarterWeb.Endpoint,
-        router: StarterWeb.Router,
-        statics: StarterWeb.static_paths()
+        endpoint: OpensnitchWeb.Endpoint,
+        router: OpensnitchWeb.Router,
+        statics: OpensnitchWeb.static_paths()
     end
   end
 

@@ -1,4 +1,4 @@
-defmodule Starter.Snitch.Rule do
+defmodule Opensnitch.Snitch.Rule do
   use Ecto.Schema
   import Ecto.Changeset
 

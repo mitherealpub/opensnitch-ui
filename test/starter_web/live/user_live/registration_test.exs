@@ -1,8 +1,8 @@
-defmodule StarterWeb.UserLive.RegistrationTest do
-  use StarterWeb.ConnCase
+defmodule OpensnitchWeb.UserLive.RegistrationTest do
+  use OpensnitchWeb.ConnCase
 
   import Phoenix.LiveViewTest
-  import Starter.AccountsFixtures
+  import Opensnitch.AccountsFixtures
 
   describe "Registration page" do
     test "renders registration page", %{conn: conn} do

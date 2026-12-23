@@ -1,12 +1,12 @@
-defmodule Starter.Accounts do
+defmodule Opensnitch.Accounts do
   @moduledoc """
   The Accounts context.
   """
 
   import Ecto.Query, warn: false
-  alias Starter.Repo
+  alias Opensnitch.Repo
 
-  alias Starter.Accounts.{User, UserToken, UserNotifier}
+  alias Opensnitch.Accounts.{User, UserToken, UserNotifier}
 
   ## Database getters
 
@@ -99,7 +99,7 @@ defmodule Starter.Accounts do
   @doc """
   Returns an `%Ecto.Changeset{}` for changing the user email.
 
-  See `Starter.Accounts.User.email_changeset/3` for a list of supported options.
+  See `Opensnitch.Accounts.User.email_changeset/3` for a list of supported options.
 
   ## Examples
 
@@ -135,7 +135,7 @@ defmodule Starter.Accounts do
   @doc """
   Returns an `%Ecto.Changeset{}` for changing the user password.
 
-  See `Starter.Accounts.User.password_changeset/3` for a list of supported options.
+  See `Opensnitch.Accounts.User.password_changeset/3` for a list of supported options.
 
   ## Examples
 

@@ -1,8 +1,8 @@
-defmodule StarterWeb.UserSessionController do
-  use StarterWeb, :controller
+defmodule OpensnitchWeb.UserSessionController do
+  use OpensnitchWeb, :controller
 
-  alias Starter.Accounts
-  alias StarterWeb.UserAuth
+  alias Opensnitch.Accounts
+  alias OpensnitchWeb.UserAuth
 
   def create(conn, %{"_action" => "confirmed"} = params) do
     create(conn, params, "User confirmed successfully.")

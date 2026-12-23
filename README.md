@@ -1,4 +1,4 @@
-# OpenSnitch Phoenix LiveView Firewall UI (`Starter`)
+# OpenSnitch Phoenix LiveView Firewall UI (`Opensnitch`)
 
 A local Elixir Phoenix LiveView replacement for `opensnitch-ui` that connects directly to the OpenSnitch daemon (`opensnitchd`) over gRPC. It provides real-time outbound connection monitoring, synchronous pop-up approval modals, instant local ASN IP ownership lookups, on-demand RDAP WHOIS records, dual SQLite/PostgreSQL rule persistence, and selectable authentication.
 
@@ -49,7 +49,7 @@ mix proto.stubs && mix compile
 ```
 
 #### Option B: Build Real gRPC Definitions (`ui.proto` -> `ui.pb.ex`)
-Place OpenSnitch's `ui.proto` into `priv/proto/ui.proto` (or `./ui.proto` in the project root) and run `mix proto.build`. It automatically removes temporary stubs, installs `protoc-gen-elixir` if missing, compiles `lib/starter/snitch/proto/ui.pb.ex`, and recompiles the project:
+Place OpenSnitch's `ui.proto` into `priv/proto/ui.proto` (or `./ui.proto` in the project root) and run `mix proto.build`. It automatically removes temporary stubs, installs `protoc-gen-elixir` if missing, compiles `lib/opensnitch/snitch/proto/ui.pb.ex`, and recompiles the project:
 
 ```bash
 # Download ui.proto into priv/proto/ui.proto
@@ -97,7 +97,7 @@ config :geolix,
   ]
 ```
 
-*(Note: `Starter.Snitch.IpLookup` checks the `.mmdb` file's modification timestamp every 6 hours and automatically runs `Geolix.reload_databases/0` without requiring an app restart.)*
+*(Note: `Opensnitch.Snitch.IpLookup` checks the `.mmdb` file's modification timestamp every 6 hours and automatically runs `Geolix.reload_databases/0` without requiring an app restart.)*
 
 ---
 
@@ -186,7 +186,7 @@ config :geolix,
   ]
 ```
 
-*(Note: `Starter.Snitch.IpLookup` checks the `.mmdb` file's modification timestamp every 6 hours and automatically runs `Geolix.reload_databases/0` without requiring an app restart.)*
+*(Note: `Opensnitch.Snitch.IpLookup` checks the `.mmdb` file's modification timestamp every 6 hours and automatically runs `Geolix.reload_databases/0` without requiring an app restart.)*
 
 ---
 
@@ -309,7 +309,7 @@ Before=opensnitchd.service
 Type=simple
 User=YOUR_LINUX_USER
 Group=YOUR_LINUX_USER
-WorkingDirectory=/opt/starter
+WorkingDirectory=/opt/opensnitch
 
 Environment="MIX_ENV=prod"
 Environment="PHX_SERVER=true"
@@ -338,7 +338,7 @@ After=network-online.target
 Type=oneshot
 User=YOUR_LINUX_USER
 Group=YOUR_LINUX_USER
-WorkingDirectory=/opt/starter
+WorkingDirectory=/opt/opensnitch
 EnvironmentFile=/etc/snitch-phoenix.env
 ExecStart=/usr/bin/mix geolite2.update
 ```
@@ -381,9 +381,9 @@ sudo systemctl list-timers geolite2-update.timer
 | `scripts/update_geolite2.exs` | Downloads and atomically swaps `GeoLite2-ASN.mmdb` (`mix geolite2.update`) |
 | `priv/proto/ui.proto` | Upstream OpenSnitch gRPC & Protobuf contract |
 | `priv/repo/seeds.exs` | Idempotent baseline firewall rules & optional admin user creation |
-| `lib/starter/snitch/proto/ui.pb.ex` | Auto-generated Elixir structs and `Protocol.UI.Service` |
-| `lib/starter/snitch/server.ex` | gRPC server handling `Subscribe`, `Ping`, `AskRule`, and `Notifications` |
-| `lib/starter/snitch/rule_manager.ex` | Ecto persistence + real-time rule synchronization over gRPC |
-| `lib/starter/snitch/ip_lookup.ex` | Local MaxMind ASN lookups (`Geolix` with hot-reload) + `:ets`-cached RDAP WHOIS |
-| `lib/starter_web/snitch_auth_hook.ex` | LiveView `on_mount` hook enforcing `AUTH_MODE` on WebSocket mounts |
-| `lib/starter_web/live/connections_live.ex` | Phoenix LiveView dashboard, pop-up modal, filters, and rule controls |
+| `lib/opensnitch/snitch/proto/ui.pb.ex` | Auto-generated Elixir structs and `Protocol.UI.Service` |
+| `lib/opensnitch/snitch/server.ex` | gRPC server handling `Subscribe`, `Ping`, `AskRule`, and `Notifications` |
+| `lib/opensnitch/snitch/rule_manager.ex` | Ecto persistence + real-time rule synchronization over gRPC |
+| `lib/opensnitch/snitch/ip_lookup.ex` | Local MaxMind ASN lookups (`Geolix` with hot-reload) + `:ets`-cached RDAP WHOIS |
+| `lib/opensnitch_web/snitch_auth_hook.ex` | LiveView `on_mount` hook enforcing `AUTH_MODE` on WebSocket mounts |
+| `lib/opensnitch_web/live/connections_live.ex` | Phoenix LiveView dashboard, pop-up modal, filters, and rule controls |

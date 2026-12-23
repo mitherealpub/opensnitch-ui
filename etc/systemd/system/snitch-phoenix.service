@@ -7,7 +7,7 @@ Before=opensnitchd.service
 Type=simple
 User=YOUR_LINUX_USER
 Group=YOUR_LINUX_USER
-WorkingDirectory=/opt/starter
+WorkingDirectory=/opt/opensnitch
 
 Environment="MIX_ENV=prod"
 Environment="PHX_SERVER=true"

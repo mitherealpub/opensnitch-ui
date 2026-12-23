@@ -1,14 +1,14 @@
-defmodule StarterWeb.ConnectionsLive do
-  use StarterWeb, :live_view
+defmodule OpensnitchWeb.ConnectionsLive do
+  use OpensnitchWeb, :live_view
 
-  alias Starter.Snitch.{IpLookup, RuleManager}
+  alias Opensnitch.Snitch.{IpLookup, RuleManager}
 
   @max_events 500
 
   @impl true
   def mount(_params, _session, socket) do
     if connected?(socket) do
-      Phoenix.PubSub.subscribe(Starter.PubSub, "snitch:events")
+      Phoenix.PubSub.subscribe(Opensnitch.PubSub, "snitch:events")
     end
 
     {:ok,
@@ -440,7 +440,7 @@ defmodule StarterWeb.ConnectionsLive do
             Persisted Firewall Rules (<%= length(@rules) %>)
           </h2>
           <span class="text-xs font-mono text-gray-500">
-            Adapter: <%= inspect(Application.get_env(:starter, :db_adapter)) %>
+            Adapter: <%= inspect(Application.get_env(:opensnitch, :db_adapter)) %>
           </span>
         </div>
         <table class="min-w-full divide-y divide-gray-200 text-sm">

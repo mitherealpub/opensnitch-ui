@@ -1,5 +1,5 @@
-defmodule StarterWeb.PageController do
-  use StarterWeb, :controller
+defmodule OpensnitchWeb.PageController do
+  use OpensnitchWeb, :controller
 
   def home(conn, _params) do
     render(conn, :home)

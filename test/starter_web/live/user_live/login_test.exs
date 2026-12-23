@@ -1,8 +1,8 @@
-defmodule StarterWeb.UserLive.LoginTest do
-  use StarterWeb.ConnCase
+defmodule OpensnitchWeb.UserLive.LoginTest do
+  use OpensnitchWeb.ConnCase
 
   import Phoenix.LiveViewTest
-  import Starter.AccountsFixtures
+  import Opensnitch.AccountsFixtures
 
   describe "login page" do
     test "renders login page", %{conn: conn} do
@@ -27,7 +27,7 @@ defmodule StarterWeb.UserLive.LoginTest do
 
       assert html =~ "If your email is in our system"
 
-      assert Starter.Repo.get_by!(Starter.Accounts.UserToken, user_id: user.id).context ==
+      assert Opensnitch.Repo.get_by!(Opensnitch.Accounts.UserToken, user_id: user.id).context ==
                "login"
     end
 

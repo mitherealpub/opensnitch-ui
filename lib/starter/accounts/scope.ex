@@ -1,8 +1,8 @@
-defmodule Starter.Accounts.Scope do
+defmodule Opensnitch.Accounts.Scope do
   @moduledoc """
   Defines the scope of the caller to be used throughout the app.
 
-  The `Starter.Accounts.Scope` allows public interfaces to receive
+  The `Opensnitch.Accounts.Scope` allows public interfaces to receive
   information about the caller, such as if the call is initiated from an
   end-user, and if so, which user. Additionally, such a scope can carry fields
   such as "super user" or other privileges for use in authorization checks,
@@ -16,7 +16,7 @@ defmodule Starter.Accounts.Scope do
   growing application requirements.
   """
 
-  alias Starter.Accounts.User
+  alias Opensnitch.Accounts.User
 
   defstruct user: nil
 

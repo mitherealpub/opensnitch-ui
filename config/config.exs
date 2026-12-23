@@ -7,32 +7,32 @@
 # General application configuration
 import Config
 
-config :starter, :scopes,
+config :opensnitch, :scopes,
   user: [
     default: true,
-    module: Starter.Accounts.Scope,
+    module: Opensnitch.Accounts.Scope,
     assign_key: :current_scope,
     access_path: [:user, :id],
     schema_key: :user_id,
     schema_type: :id,
     schema_table: :users,
-    test_data_fixture: Starter.AccountsFixtures,
+    test_data_fixture: Opensnitch.AccountsFixtures,
     test_setup_helper: :register_and_log_in_user
   ]
 
-config :starter,
-  ecto_repos: [Starter.Repo],
+config :opensnitch,
+  ecto_repos: [Opensnitch.Repo],
   generators: [timestamp_type: :utc_datetime]
 
 # Configure the endpoint
-config :starter, StarterWeb.Endpoint,
+config :opensnitch, OpensnitchWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [html: StarterWeb.ErrorHTML, json: StarterWeb.ErrorJSON],
+    formats: [html: OpensnitchWeb.ErrorHTML, json: OpensnitchWeb.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Starter.PubSub,
+  pubsub_server: Opensnitch.PubSub,
   live_view: [signing_salt: "JZ0HBLKw"]
 
 # Configure the mailer
@@ -42,12 +42,12 @@ config :starter, StarterWeb.Endpoint,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
-config :starter, Starter.Mailer, adapter: Swoosh.Adapters.Local
+config :opensnitch, Opensnitch.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
-  starter: [
+  opensnitch: [
     args:
       ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
     cd: Path.expand("../assets", __DIR__),
@@ -57,7 +57,7 @@ config :esbuild,
 # Configure tailwind (the version is required)
 config :tailwind,
   version: "4.1.12",
-  starter: [
+  opensnitch: [
     args: ~w(
       --input=assets/css/app.css
       --output=priv/static/assets/css/app.css
@@ -88,8 +88,8 @@ adapter =
     _ -> Ecto.Adapters.SQLite3
   end
 
-config :starter, :db_adapter, adapter
-config :starter, ecto_repos: [Starter.Repo]
+config :opensnitch, :db_adapter, adapter
+config :opensnitch, ecto_repos: [Opensnitch.Repo]
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

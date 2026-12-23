@@ -1,9 +1,9 @@
-defmodule StarterWeb.UserLive.Settings do
-  use StarterWeb, :live_view
+defmodule OpensnitchWeb.UserLive.Settings do
+  use OpensnitchWeb, :live_view
 
-  on_mount {StarterWeb.UserAuth, :require_sudo_mode}
+  on_mount {OpensnitchWeb.UserAuth, :require_sudo_mode}
 
-  alias Starter.Accounts
+  alias Opensnitch.Accounts
 
   @impl true
   def render(assigns) do

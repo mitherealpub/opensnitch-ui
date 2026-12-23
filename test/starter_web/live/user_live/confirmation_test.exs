@@ -1,10 +1,10 @@
-defmodule StarterWeb.UserLive.ConfirmationTest do
-  use StarterWeb.ConnCase
+defmodule OpensnitchWeb.UserLive.ConfirmationTest do
+  use OpensnitchWeb.ConnCase
 
   import Phoenix.LiveViewTest
-  import Starter.AccountsFixtures
+  import Opensnitch.AccountsFixtures
 
-  alias Starter.Accounts
+  alias Opensnitch.Accounts
 
   setup do
     %{unconfirmed_user: unconfirmed_user_fixture(), confirmed_user: user_fixture()}

@@ -1,4 +1,4 @@
-defmodule Starter.Repo.Migrations.CreateSnitchRules do
+defmodule Opensnitch.Repo.Migrations.CreateSnitchRules do
   use Ecto.Migration
 
   def change do

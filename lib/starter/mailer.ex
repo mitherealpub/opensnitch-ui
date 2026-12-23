@@ -1,3 +1,3 @@
-defmodule Starter.Mailer do
-  use Swoosh.Mailer, otp_app: :starter
+defmodule Opensnitch.Mailer do
+  use Swoosh.Mailer, otp_app: :opensnitch
 end

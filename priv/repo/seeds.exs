@@ -1,5 +1,5 @@
-alias Starter.Repo
-alias Starter.Snitch.Rule
+alias Opensnitch.Repo
+alias Opensnitch.Snitch.Rule
 
 IO.puts("Seeding baseline OpenSnitch firewall rules...")
 
@@ -69,14 +69,14 @@ end)
 
 IO.puts("Seeded #{length(baseline_rules)} baseline firewall rules.")
 
-# Optional: Seed admin user if mix phx.gen.auth (Starter.Accounts) is installed
-if Code.ensure_loaded?(Starter.Accounts) do
+# Optional: Seed admin user if mix phx.gen.auth (Opensnitch.Accounts) is installed
+if Code.ensure_loaded?(Opensnitch.Accounts) do
   email = System.get_env("ADMIN_EMAIL") || "admin@localhost"
   password = System.get_env("ADMIN_PASSWORD") || "ChangeMe123456!"
 
-  case Starter.Accounts.get_user_by_email(email) do
+  case Opensnitch.Accounts.get_user_by_email(email) do
     nil ->
-      {:ok, _user} = Starter.Accounts.register_user(%{email: email, password: password})
+      {:ok, _user} = Opensnitch.Accounts.register_user(%{email: email, password: password})
       IO.puts("Created admin account: #{email}")
 
     _existing ->

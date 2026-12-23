@@ -1,4 +1,4 @@
-defmodule StarterWeb.Telemetry do
+defmodule OpensnitchWeb.Telemetry do
   use Supervisor
   import Telemetry.Metrics
 
@@ -53,23 +53,23 @@ defmodule StarterWeb.Telemetry do
       ),
 
       # Database Metrics
-      summary("starter.repo.query.total_time",
+      summary("opensnitch.repo.query.total_time",
         unit: {:native, :millisecond},
         description: "The sum of the other measurements"
       ),
-      summary("starter.repo.query.decode_time",
+      summary("opensnitch.repo.query.decode_time",
         unit: {:native, :millisecond},
         description: "The time spent decoding the data received from the database"
       ),
-      summary("starter.repo.query.query_time",
+      summary("opensnitch.repo.query.query_time",
         unit: {:native, :millisecond},
         description: "The time spent executing the query"
       ),
-      summary("starter.repo.query.queue_time",
+      summary("opensnitch.repo.query.queue_time",
         unit: {:native, :millisecond},
         description: "The time spent waiting for a database connection"
       ),
-      summary("starter.repo.query.idle_time",
+      summary("opensnitch.repo.query.idle_time",
         unit: {:native, :millisecond},
         description:
           "The time the connection spent waiting before being checked out for the query"
@@ -87,7 +87,7 @@ defmodule StarterWeb.Telemetry do
     [
       # A module, function and arguments to be invoked periodically.
       # This function must call :telemetry.execute/3 and a metric must be added above.
-      # {StarterWeb, :count_users, []}
+      # {OpensnitchWeb, :count_users, []}
     ]
   end
 end

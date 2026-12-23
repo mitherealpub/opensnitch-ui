@@ -1,5 +1,5 @@
-defmodule Starter.Repo do
+defmodule Opensnitch.Repo do
   use Ecto.Repo,
-    otp_app: :starter,
-    adapter: Application.compile_env(:starter, :db_adapter, Ecto.Adapters.SQLite3)
+    otp_app: :opensnitch,
+    adapter: Application.compile_env(:opensnitch, :db_adapter, Ecto.Adapters.SQLite3)
 end

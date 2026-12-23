@@ -1,7 +1,7 @@
-defmodule StarterWeb.UserLive.Confirmation do
-  use StarterWeb, :live_view
+defmodule OpensnitchWeb.UserLive.Confirmation do
+  use OpensnitchWeb, :live_view
 
-  alias Starter.Accounts
+  alias Opensnitch.Accounts
 
   @impl true
   def render(assigns) do

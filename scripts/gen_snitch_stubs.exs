@@ -1,4 +1,4 @@
-File.mkdir_p!("lib/starter/snitch/proto")
+File.mkdir_p!("lib/opensnitch/snitch/proto")
 
 code = """
 defmodule Protocol.Operator do
@@ -93,5 +93,5 @@ defmodule Protocol.UI.Stub do
 end
 """
 
-File.write!("lib/starter/snitch/proto/ui_stubs.ex", code)
-IO.puts("Generated lib/starter/snitch/proto/ui_stubs.ex successfully.")
+File.write!("lib/opensnitch/snitch/proto/ui_stubs.ex", code)
+IO.puts("Generated lib/opensnitch/snitch/proto/ui_stubs.ex successfully.")

@@ -12,28 +12,28 @@ import Config
 # If you use `mix release`, you need to explicitly enable the server
 # by passing the PHX_SERVER=true when you start it:
 #
-#     PHX_SERVER=true bin/starter start
+#     PHX_SERVER=true bin/opensnitch start
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
 
-case Application.get_env(:starter, :db_adapter) do
+case Application.get_env(:opensnitch, :db_adapter) do
   Ecto.Adapters.Postgres ->
-    config :starter, Starter.Repo,
+    config :opensnitch, Opensnitch.Repo,
       url: System.get_env("DATABASE_URL") || "ecto://postgres:postgres@localhost/snitch_dev",
       pool_size: 10
 
   Ecto.Adapters.SQLite3 ->
-    config :starter, Starter.Repo,
+    config :opensnitch, Opensnitch.Repo,
       database: System.get_env("SQLITE_PATH") || "priv/snitch.db",
       pool_size: 5
 end
 
 if System.get_env("PHX_SERVER") do
-  config :starter, StarterWeb.Endpoint, server: true
+  config :opensnitch, OpensnitchWeb.Endpoint, server: true
 end
 
-config :starter, StarterWeb.Endpoint,
+config :opensnitch, OpensnitchWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
 if config_env() == :prod do
@@ -46,7 +46,7 @@ if config_env() == :prod do
 
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
-  config :starter, Starter.Repo,
+  config :opensnitch, Opensnitch.Repo,
     # ssl: true,
     url: database_url,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
@@ -68,7 +68,7 @@ if config_env() == :prod do
 
   host = System.get_env("PHX_HOST") || "example.com"
 
-  config :starter, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
+  config :opensnitch, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
 auth_mode =
   case System.get_env("AUTH_MODE") do
@@ -78,16 +78,16 @@ auth_mode =
     _ -> :basic
   end
 
-config :starter, :auth_mode, auth_mode
+config :opensnitch, :auth_mode, auth_mode
 
 if auth_mode == :basic do
-  config :starter, :basic_auth,
+  config :opensnitch, :basic_auth,
     username: System.get_env("SNITCH_USER") || "admin",
     password: System.fetch_env!("SNITCH_PASSWORD")
 end
 
 
-  config :starter, StarterWeb.Endpoint,
+  config :opensnitch, OpensnitchWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     http: [
       # Enable IPv6 and bind on all interfaces.
@@ -103,7 +103,7 @@ end
   # To get SSL working, you will need to add the `https` key
   # to your endpoint configuration:
   #
-  #     config :starter, StarterWeb.Endpoint,
+  #     config :opensnitch, OpensnitchWeb.Endpoint,
   #       https: [
   #         ...,
   #         port: 443,
@@ -125,7 +125,7 @@ end
   # We also recommend setting `force_ssl` in your config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
-  #     config :starter, StarterWeb.Endpoint,
+  #     config :opensnitch, OpensnitchWeb.Endpoint,
   #       force_ssl: [hsts: true]
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
@@ -135,7 +135,7 @@ end
   # In production you need to configure the mailer to use a different adapter.
   # Here is an example configuration for Mailgun:
   #
-  #     config :starter, Starter.Mailer,
+  #     config :opensnitch, Opensnitch.Mailer,
   #       adapter: Swoosh.Adapters.Mailgun,
   #       api_key: System.get_env("MAILGUN_API_KEY"),
   #       domain: System.get_env("MAILGUN_DOMAIN")

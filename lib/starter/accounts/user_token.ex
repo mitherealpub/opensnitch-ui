@@ -1,7 +1,7 @@
-defmodule Starter.Accounts.UserToken do
+defmodule Opensnitch.Accounts.UserToken do
   use Ecto.Schema
   import Ecto.Query
-  alias Starter.Accounts.UserToken
+  alias Opensnitch.Accounts.UserToken
 
   @hash_algorithm :sha256
   @rand_size 32
@@ -17,7 +17,7 @@ defmodule Starter.Accounts.UserToken do
     field :context, :string
     field :sent_to, :string
     field :authenticated_at, :utc_datetime
-    belongs_to :user, Starter.Accounts.User
+    belongs_to :user, Opensnitch.Accounts.User
 
     timestamps(type: :utc_datetime, updated_at: false)
   end

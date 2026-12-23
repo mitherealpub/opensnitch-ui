@@ -1,9 +1,9 @@
-defmodule StarterWeb.UserLive.SettingsTest do
-  use StarterWeb.ConnCase
+defmodule OpensnitchWeb.UserLive.SettingsTest do
+  use OpensnitchWeb.ConnCase
 
-  alias Starter.Accounts
+  alias Opensnitch.Accounts
   import Phoenix.LiveViewTest
-  import Starter.AccountsFixtures
+  import Opensnitch.AccountsFixtures
 
   describe "Settings page" do
     test "renders settings page", %{conn: conn} do

@@ -1,16 +1,16 @@
-defmodule StarterWeb.UserAuth do
-  use StarterWeb, :verified_routes
+defmodule OpensnitchWeb.UserAuth do
+  use OpensnitchWeb, :verified_routes
 
   import Plug.Conn
   import Phoenix.Controller
 
-  alias Starter.Accounts
-  alias Starter.Accounts.Scope
+  alias Opensnitch.Accounts
+  alias Opensnitch.Accounts.Scope
 
   # Make the remember me cookie valid for 14 days. This should match
   # the session validity setting in UserToken.
   @max_cookie_age_in_days 14
-  @remember_me_cookie "_starter_web_user_remember_me"
+  @remember_me_cookie "_opensnitch_web_user_remember_me"
   @remember_me_options [
     sign: true,
     max_age: @max_cookie_age_in_days * 24 * 60 * 60,
@@ -51,7 +51,7 @@ defmodule StarterWeb.UserAuth do
     user_token && Accounts.delete_user_session_token(user_token)
 
     if live_socket_id = get_session(conn, :live_socket_id) do
-      StarterWeb.Endpoint.broadcast(live_socket_id, "disconnect", %{})
+      OpensnitchWeb.Endpoint.broadcast(live_socket_id, "disconnect", %{})
     end
 
     conn
@@ -174,7 +174,7 @@ defmodule StarterWeb.UserAuth do
   """
   def disconnect_sessions(tokens) do
     Enum.each(tokens, fn %{token: token} ->
-      StarterWeb.Endpoint.broadcast(user_session_topic(token), "disconnect", %{})
+      OpensnitchWeb.Endpoint.broadcast(user_session_topic(token), "disconnect", %{})
     end)
   end
 
@@ -199,16 +199,16 @@ defmodule StarterWeb.UserAuth do
   Use the `on_mount` lifecycle macro in LiveViews to mount or authenticate
   the `current_scope`:
 
-      defmodule StarterWeb.PageLive do
-        use StarterWeb, :live_view
+      defmodule OpensnitchWeb.PageLive do
+        use OpensnitchWeb, :live_view
 
-        on_mount {StarterWeb.UserAuth, :mount_current_scope}
+        on_mount {OpensnitchWeb.UserAuth, :mount_current_scope}
         ...
       end
 
   Or use the `live_session` of your router to invoke the on_mount callback:
 
-      live_session :authenticated, on_mount: [{StarterWeb.UserAuth, :require_authenticated}] do
+      live_session :authenticated, on_mount: [{OpensnitchWeb.UserAuth, :require_authenticated}] do
         live "/profile", ProfileLive, :index
       end
   """

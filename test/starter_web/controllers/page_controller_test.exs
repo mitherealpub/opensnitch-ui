@@ -1,5 +1,5 @@
-defmodule StarterWeb.PageControllerTest do
-  use StarterWeb.ConnCase
+defmodule OpensnitchWeb.PageControllerTest do
+  use OpensnitchWeb.ConnCase
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")

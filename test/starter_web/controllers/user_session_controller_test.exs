@@ -1,8 +1,8 @@
-defmodule StarterWeb.UserSessionControllerTest do
-  use StarterWeb.ConnCase
+defmodule OpensnitchWeb.UserSessionControllerTest do
+  use OpensnitchWeb.ConnCase
 
-  import Starter.AccountsFixtures
-  alias Starter.Accounts
+  import Opensnitch.AccountsFixtures
+  alias Opensnitch.Accounts
 
   setup do
     %{unconfirmed_user: unconfirmed_user_fixture(), user: user_fixture()}
@@ -40,7 +40,7 @@ defmodule StarterWeb.UserSessionControllerTest do
           }
         })
 
-      assert conn.resp_cookies["_starter_web_user_remember_me"]
+      assert conn.resp_cookies["_opensnitch_web_user_remember_me"]
       assert redirected_to(conn) == ~p"/"
     end
 

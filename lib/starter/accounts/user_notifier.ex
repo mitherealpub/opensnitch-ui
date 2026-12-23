@@ -1,15 +1,15 @@
-defmodule Starter.Accounts.UserNotifier do
+defmodule Opensnitch.Accounts.UserNotifier do
   import Swoosh.Email
 
-  alias Starter.Mailer
-  alias Starter.Accounts.User
+  alias Opensnitch.Mailer
+  alias Opensnitch.Accounts.User
 
   # Delivers the email using the application mailer.
   defp deliver(recipient, subject, body) do
     email =
       new()
       |> to(recipient)
-      |> from({"Starter", "contact@example.com"})
+      |> from({"Opensnitch", "contact@example.com"})
       |> subject(subject)
       |> text_body(body)
 

@@ -1,7 +1,7 @@
-defmodule Starter.Snitch.Server do
+defmodule Opensnitch.Snitch.Server do
   use GRPC.Server, service: Protocol.UI.Service
 
-  alias Starter.Snitch.IpLookup
+  alias Opensnitch.Snitch.IpLookup
 
   @prompt_timeout_ms 15_000
 
@@ -32,7 +32,7 @@ defmodule Starter.Snitch.Server do
       end)
 
     if events != [] do
-      Phoenix.PubSub.broadcast(Starter.PubSub, "snitch:events", {:new_events, events})
+      Phoenix.PubSub.broadcast(Opensnitch.PubSub, "snitch:events", {:new_events, events})
     end
 
     %Protocol.PingReply{id: request.id}
@@ -54,7 +54,7 @@ defmodule Starter.Snitch.Server do
       owner: IpLookup.fast_asn(conn.dst_ip)
     }
 
-    Phoenix.PubSub.broadcast(Starter.PubSub, "snitch:events", {:ask_rule, prompt})
+    Phoenix.PubSub.broadcast(Opensnitch.PubSub, "snitch:events", {:ask_rule, prompt})
 
     receive do
       {:rule_decision, ^prompt_id, decision} ->
@@ -68,12 +68,12 @@ defmodule Starter.Snitch.Server do
   def post_alert(_alert, _stream), do: %Protocol.MsgResponse{}
 
 def notifications(req_stream, reply_stream) do
-  Starter.Snitch.RuleManager.register_stream(reply_stream)
+  Opensnitch.Snitch.RuleManager.register_stream(reply_stream)
 
   try do
     Enum.each(req_stream, fn _reply -> :ok end)
   after
-    Starter.Snitch.RuleManager.unregister_stream()
+    Opensnitch.Snitch.RuleManager.unregister_stream()
   end
 end
 
@@ -98,8 +98,8 @@ defp build_rule(conn, %{action: action, duration: duration, target: target}) do
   }
 
   if duration == "always" do
-    {:ok, saved_rule} = Starter.Snitch.RuleManager.save_and_push_rule(attrs)
-    Starter.Snitch.Rule.to_proto(saved_rule)
+    {:ok, saved_rule} = Opensnitch.Snitch.RuleManager.save_and_push_rule(attrs)
+    Opensnitch.Snitch.Rule.to_proto(saved_rule)
   else
     struct(Protocol.Rule, Map.put(attrs, :operator, %Protocol.Operator{
       type: "simple",

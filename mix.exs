@@ -1,9 +1,9 @@
-defmodule Starter.MixProject do
+defmodule Opensnitch.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :starter,
+      app: :opensnitch,
       version: "0.1.0",
       elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -20,7 +20,7 @@ defmodule Starter.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {Starter.Application, []},
+      mod: {Opensnitch.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end
@@ -89,10 +89,10 @@ defmodule Starter.MixProject do
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
-      "assets.build": ["compile", "tailwind starter", "esbuild starter"],
+      "assets.build": ["compile", "tailwind opensnitch", "esbuild opensnitch"],
       "assets.deploy": [
-        "tailwind starter --minify",
-        "esbuild starter --minify",
+        "tailwind opensnitch --minify",
+        "esbuild opensnitch --minify",
         "phx.digest"
       ],
      # OpenSnitch Protobuf & gRPC helpers

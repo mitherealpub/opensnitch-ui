@@ -1,7 +1,7 @@
-stub_path = "lib/starter/snitch/proto/ui_stubs.ex"
+stub_path = "lib/opensnitch/snitch/proto/ui_stubs.ex"
 proto_dir = "priv/proto"
 proto_file = Path.join(proto_dir, "ui.proto")
-out_dir = "lib/starter/snitch/proto"
+out_dir = "lib/opensnitch/snitch/proto"
 
 # 1. Remove the temporary stub file if present
 if File.exists?(stub_path) do
