@@ -77,7 +77,7 @@ defmodule OpensnitchWeb.Router do
     end
   end
 
-  defp enforce_snitch_auth(conn, _opts) do
+   defp enforce_snitch_auth(conn, _opts) do
     case Application.get_env(:opensnitch, :auth_mode, :basic) do
       :none ->
         conn
@@ -87,12 +87,17 @@ defmodule OpensnitchWeb.Router do
 
       :basic ->
         user = Application.get_env(:opensnitch, :basic_user, "admin")
+        pass = Application.get_env(:opensnitch, :basic_password)
 
-        pass =
-          Application.get_env(:opensnitch, :basic_password) ||
-            raise "SNITCH_PASSWORD must be set when AUTH_MODE=basic"
-
-        Plug.BasicAuth.basic_auth(conn, username: user, password: pass)
+        if is_binary(pass) and pass != "" do
+          Plug.BasicAuth.basic_auth(conn, username: user, password: pass)
+        else
+           conn
+          |> put_flash(:error, "SNITCH_PASSWORD must be set when AUTH_MODE=basic")
+          |> redirect(to: "/")
+          |> halt()
+        end
     end
   end
+
 end

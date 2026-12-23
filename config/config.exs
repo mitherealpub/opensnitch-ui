@@ -44,6 +44,14 @@ config :opensnitch, OpensnitchWeb.Endpoint,
 # at the `config/runtime.exs`.
 config :opensnitch, Opensnitch.Mailer, adapter: Swoosh.Adapters.Local
 
+# config/config.exs
+config :opensnitch, OpensnitchWeb.Endpoint,
+  render_errors: [
+    formats: [html: OpensnitchWeb.ErrorHTML, json: OpensnitchWeb.ErrorJSON],
+    layout: {OpensnitchWeb.Layouts, :root}
+  ]
+
+
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
