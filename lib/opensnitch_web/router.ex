@@ -102,7 +102,7 @@ defmodule OpensnitchWeb.Router do
         else
           conn
           |> put_flash(:error, "SNITCH_PASSWORD must be set when AUTH_MODE=basic")
-          |> redirect(to: ~p"/")
+          |> redirect(to: "/")
           |> halt()
         end
     end
@@ -114,7 +114,7 @@ defmodule OpensnitchWeb.Router do
     else
       conn
       |> put_flash(:error, "Registration is currently disabled.")
-      |> redirect(to: ~p"/users/log-in")
+      |> redirect(to: "/users/log-in")
       |> halt()
     end
   end
