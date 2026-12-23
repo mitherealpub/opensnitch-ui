@@ -14,7 +14,7 @@ defmodule Starter.Application do
       {Phoenix.PubSub, name: Starter.PubSub},
       Starter.Snitch.IpLookup,
       Starter.Snitch.RuleManager,
-      {GRPC.Server.Supervisor, endpoint: Starter.Snitch.Endpoint, port: 50051, start_server: true},
+      {GRPC.Server.Supervisor, endpoint: StarterWeb.Endpoint, port: 50051, start_server: true},
       StarterWeb.Endpoint
     ]
 
