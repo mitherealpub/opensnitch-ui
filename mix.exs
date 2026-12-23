@@ -72,6 +72,7 @@ defmodule Starter.MixProject do
       {:geolix, "~> 2.0"},
       {:geolix_adapter_mmdb2, "~> 0.6"},
       {:ecto_sqlite3, "~> 0.17"},
+      {:rename_project, github: "data-twister/rename_project", only: :dev, runtime: false}
     ]
   end
 
